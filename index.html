@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiches Python — Cours Interactif</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ════════ BANNER ════════ -->
+  <header class="banner">
+    <div class="banner-left">
+      <div class="logo-snake">🐍</div>
+      <div class="banner-title">
+        <span class="banner-title-main">Python</span>
+        <span class="banner-title-sub">Fiches de Révision Interactives</span>
+      </div>
+    </div>
+    <div class="banner-center">
+      <div class="banner-tags">
+        <span class="tag">Niveau Débutant</span>
+        <span class="tag">7 Fiches</span>
+        <span class="tag">Exercices inclus</span>
+      </div>
+    </div>
+    <div class="banner-right">
+      <div class="progress-wrap">
+        <span class="progress-label">Progression</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-text" id="progressText">0 / 7</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════ LAYOUT ════════ -->
+  <div class="app-layout">
+
+    <!-- ════ SIDEBAR ════ -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-section-label">🐍 Python</div>
+      <ul class="nav-list">
+        <li class="nav-item has-sub">
+          <button class="nav-link nav-parent" data-section="intro">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-text">Introduction</span>
+            <span class="nav-arrow">›</span>
+          </button>
+          <ul class="nav-sub">
+            <li><button class="nav-sub-link" data-page="intro">Présentation du cours</button></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub">
+          <button class="nav-link nav-parent" data-section="variables">
+            <span class="nav-icon">📦</span>
+            <span class="nav-text">Variables</span>
+            <span class="nav-arrow">›</span>
+          </button>
+          <ul class="nav-sub">
+            <li><button class="nav-sub-link" data-page="variables#declaration">Déclaration</button></li>
+            <li><button class="nav-sub-link" data-page="variables#types">Types de données</button></li>
+            <li><button class="nav-sub-link" data-page="variables#input">Fonction input()</button></li>
+            <li><button class="nav-sub-link" data-page="variables#operateurs">Opérateurs</button></li>
+            <li><button class="nav-sub-link" data-page="variables#qcm">QCM</button></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub">
+          <button class="nav-link nav-parent" data-section="conditions">
+            <span class="nav-icon">🔀</span>
+            <span class="nav-text">Conditions</span>
+            <span class="nav-arrow">›</span>
+          </button>
+          <ul class="nav-sub">
+            <li><button class="nav-sub-link" data-page="conditions#ifelifelse">if / elif / else</button></li>
+            <li><button class="nav-sub-link" data-page="conditions#operateurs">Opérateurs de comparaison</button></li>
+            <li><button class="nav-sub-link" data-page="conditions#andor">and, or, not</button></li>
+            <li><button class="nav-sub-link" data-page="conditions#anyall">any() et all()</button></li>
+            <li><button class="nav-sub-link" data-page="conditions#match">match / case</button></li>
+            <li><button class="nav-sub-link" data-page="conditions#qcm">QCM</button></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub">
+          <button class="nav-link nav-parent" data-section="boucles">
+            <span class="nav-icon">🔁</span>
+            <span class="nav-text">Boucles</span>
+            <span class="nav-arrow">›</span>
+          </button>
+          <ul class="nav-sub">
+            <li><button class="nav-sub-link" data-page="boucles#for">Boucle for</button></li>
+            <li><button class="nav-sub-link" data-page="boucles#range">range()</button></li>
+            <li><button class="nav-sub-link" data-page="boucles#while">Boucle while</button></li>
+            <li><button class="nav-sub-link" data-page="boucles#break">break / continue / else</button></li>
+            <li><button class="nav-sub-link" data-page="boucles#imbriquees">Boucles imbriquées</button></li>
+            <li><button class="nav-sub-link" data-page="boucles#enumerate">enumerate & zip</button></li>
+            <li><button class="nav-sub-link" data-page="boucles#qcm">QCM</button></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub">
+          <button class="nav-link nav-parent" data-section="chaines">
+            <span class="nav-icon">💬</span>
+            <span class="nav-text">Chaînes (str)</span>
+            <span class="nav-arrow">›</span>
+          </button>
+          <ul class="nav-sub">
+            <li><button class="nav-sub-link" data-page="chaines#creation">Créer une chaîne</button></li>
+            <li><button class="nav-sub-link" data-page="chaines#indexation">Indexation & Slicing</button></li>
+            <li><button class="nav-sub-link" data-page="chaines#casse">Casse & mise en forme</button></li>
+            <li><button class="nav-sub-link" data-page="chaines#recherche">Recherche & comptage</button></li>
+            <li><button class="nav-sub-link" data-page="chaines#splitjoin">split() et join()</button></li>
+            <li><button class="nav-sub-link" data-page="chaines#is">Méthodes is...()</button></li>
+            <li><button class="nav-sub-link" data-page="chaines#fstring">f-strings</button></li>
+            <li><button class="nav-sub-link" data-page="chaines#qcm">QCM</button></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub">
+          <button class="nav-link nav-parent" data-section="listes">
+            <span class="nav-icon">📋</span>
+            <span class="nav-text">Listes</span>
+            <span class="nav-arrow">›</span>
+          </button>
+          <ul class="nav-sub">
+            <li><button class="nav-sub-link" data-page="listes#creation">Créer une liste</button></li>
+            <li><button class="nav-sub-link" data-page="listes#indexation">Indexation & Slicing</button></li>
+            <li><button class="nav-sub-link" data-page="listes#ajout">Ajouter / Insérer</button></li>
+            <li><button class="nav-sub-link" data-page="listes#supprimer">Supprimer</button></li>
+            <li><button class="nav-sub-link" data-page="listes#trier">Trier</button></li>
+            <li><button class="nav-sub-link" data-page="listes#comprehension">Compréhension</button></li>
+            <li><button class="nav-sub-link" data-page="listes#copie">Copier une liste</button></li>
+            <li><button class="nav-sub-link" data-page="listes#qcm">QCM</button></li>
+          </ul>
+        </li>
+
+        <li class="nav-item has-sub">
+          <button class="nav-link nav-parent" data-section="dictionnaires">
+            <span class="nav-icon">📚</span>
+            <span class="nav-text">Dictionnaires</span>
+            <span class="nav-arrow">›</span>
+          </button>
+          <ul class="nav-sub">
+            <li><button class="nav-sub-link" data-page="dictionnaires#creation">Créer un dict</button></li>
+            <li><button class="nav-sub-link" data-page="dictionnaires#acces">Accès & Modification</button></li>
+            <li><button class="nav-sub-link" data-page="dictionnaires#methodes">Méthodes essentielles</button></li>
+            <li><button class="nav-sub-link" data-page="dictionnaires#parcours">Parcourir un dict</button></li>
+            <li><button class="nav-sub-link" data-page="dictionnaires#comprehension">Compréhension</button></li>
+            <li><button class="nav-sub-link" data-page="dictionnaires#imbrique">Dicts imbriqués</button></li>
+            <li><button class="nav-sub-link" data-page="dictionnaires#json">Dict & JSON</button></li>
+            <li><button class="nav-sub-link" data-page="dictionnaires#qcm">QCM</button></li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-text">🎓 Cours Python — Niveau débutant</div>
+      </div>
+    </nav>
+
+    <!-- ════ CONTENT ════ -->
+    <main class="content-area" id="contentArea">
+      <div id="pageContent"></div>
+    </main>
+  </div>
+
+  <script src="js/pages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
